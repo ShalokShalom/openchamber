@@ -28,13 +28,30 @@ const isCommand = (item: OpenCodeTrustItem): boolean => (
 
 const listClassName = 'rounded-lg bg-[var(--surface-muted)] px-3 py-2 text-[0.8125rem] leading-relaxed break-all text-[var(--surface-foreground)]';
 const itemKey = (item: OpenCodeTrustItem): string => `${item.kind}-${item.source}-${item.name}-${item.detail}`;
+const CHAT_INPUT_HOST_SELECTOR = '[data-chat-input="true"]';
+
+const isChatComposerEvent = (event: Event): boolean => {
+  if (event.target instanceof Element && event.target.closest(CHAT_INPUT_HOST_SELECTOR)) {
+    return true;
+  }
+  if (!('clientX' in event) || !('clientY' in event)) return false;
+  const { clientX, clientY } = event as MouseEvent;
+  if (clientX === 0 && clientY === 0) return false;
+  return [...document.querySelectorAll<HTMLElement>(CHAT_INPUT_HOST_SELECTOR)].some((host) => {
+    const rect = host.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0
+      && clientX >= rect.left && clientX <= rect.right
+      && clientY >= rect.top && clientY <= rect.bottom;
+  });
+};
 
 /**
  * App-level dialog shown when OpenCode is about to open a folder whose
  * configuration the user has to trust: what it runs (plugins, MCP servers,
  * language servers, formatters, a custom shell), the values it reads from
  * the machine and the permissions it allows. It lists exactly that. Closing
- * it without choosing keeps the folder closed this time.
+ * it without choosing keeps the folder closed this time; typing or clicking in
+ * the chat composer never dismisses it.
  */
 export const OpenCodeTrustDialog = () => {
   const { t } = useI18n();
@@ -85,8 +102,13 @@ export const OpenCodeTrustDialog = () => {
   return (
     <Dialog
       open={Boolean(request)}
-      onOpenChange={(open: boolean) => {
-        if (!open && !saving) void settle('skip');
+      onOpenChange={(open: boolean, details) => {
+        if (open || saving) return;
+        if (isChatComposerEvent(details.event)) {
+          details.cancel();
+          return;
+        }
+        void settle('skip');
       }}
     >
       <DialogContent layerClassName="z-[70]" backdropProps={{ className: 'z-[70]' }}>
@@ -146,7 +168,7 @@ export const OpenCodeTrustDialog = () => {
           <p className="typography-meta text-muted-foreground">{t('projects.opencodeTrust.paused')}</p>
         </ScrollableOverlay>
         <DialogFooter>
-          <Button variant="ghost" autoFocus disabled={saving} onClick={() => void settle('skip')}>
+          <Button variant="ghost" disabled={saving} onClick={() => void settle('skip')}>
             {t('projects.opencodeTrust.skip')}
           </Button>
           <Button variant="default" disabled={saving} onClick={() => void settle('trust')}>
