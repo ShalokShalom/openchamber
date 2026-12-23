@@ -2962,6 +2962,7 @@ export const dict: LocaleDictionary = {
   'projects.opencodeTrust.paused': 'Sans confiance, les agents ne peuvent pas travailler dans ce dossier, mais vous pouvez toujours parcourir ses fichiers et ses modifications Git.',
   'projects.opencodeTrust.skip': 'Pas cette fois',
   'projects.opencodeTrust.trust': 'Faire confiance et ouvrir',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Impossible d\'enregistrer votre réponse. Réessayez.',
   'projectActions.actions.autoDiscoverTooltip': 'Détecte et lance automatiquement le serveur de développement',
   'projectActions.actions.chooseActionAria': 'Choisir l\'action du projet',

@@ -3278,6 +3278,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': '신뢰하지 않으면 이 폴더에서 에이전트가 작동하지 않지만, 파일과 Git 변경 사항은 계속 볼 수 있습니다.',
   'projects.opencodeTrust.skip': '이번에는 안 함',
   'projects.opencodeTrust.trust': '신뢰하고 열기',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': '답변을 저장하지 못했습니다. 다시 시도하세요.',
   'projectActions.actions.autoDiscoverTooltip': '개발 서버를 자동으로 검색하고 실행합니다',
   'projectActions.actions.chooseActionAria': '프로젝트 작업 선택',

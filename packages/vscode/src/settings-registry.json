@@ -695,6 +695,9 @@
     "keepModelOnAgentSwitch": {
       "scope": "profile"
     },
+    "openCodeTrustAlwaysConfirm": {
+      "scope": "profile"
+    },
     "followUpBehavior": {
       "scope": "profile"
     },

@@ -33,6 +33,8 @@ export const OpenCodeCliSettings: React.FC = () => {
   const [isSaving, setIsSaving] = React.useState(false);
   const showOpenCodeUpdateNotifications = useUIStore((state) => state.showOpenCodeUpdateNotifications);
   const setShowOpenCodeUpdateNotifications = useUIStore((state) => state.setShowOpenCodeUpdateNotifications);
+  const openCodeTrustAlwaysConfirm = useUIStore((state) => state.openCodeTrustAlwaysConfirm);
+  const setOpenCodeTrustAlwaysConfirm = useUIStore((state) => state.setOpenCodeTrustAlwaysConfirm);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -206,6 +208,13 @@ export const OpenCodeCliSettings: React.FC = () => {
             onChange={handleShowUpdateNotificationsChange}
             label={t('settings.openchamber.opencodeCli.field.showUpdateNotifications')}
             ariaLabel={t('settings.openchamber.opencodeCli.field.showUpdateNotificationsAria')}
+          />
+          <SettingsCheckboxRow
+            settingsItem="sessions.opencode-trust-always-confirm"
+            checked={openCodeTrustAlwaysConfirm}
+            onChange={setOpenCodeTrustAlwaysConfirm}
+            label={t('projects.opencodeTrust.alwaysConfirm')}
+            ariaLabel={t('projects.opencodeTrust.alwaysConfirm')}
           />
 
           <div className="flex flex-wrap justify-start gap-2 py-1.5" data-settings-item="sessions.opencode-restart">

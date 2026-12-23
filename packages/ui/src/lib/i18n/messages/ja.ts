@@ -3277,6 +3277,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': '信頼しない場合、このフォルダーではエージェントは動作しませんが、ファイルと Git の変更は引き続き閲覧できます。',
   'projects.opencodeTrust.skip': '今回は開かない',
   'projects.opencodeTrust.trust': '信頼して開く',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': '回答を保存できませんでした。もう一度お試しください。',
   'projectActions.actions.autoDiscoverTooltip': '開発サーバーを自動的に検出して実行します',
   'projectActions.actions.chooseActionAria': 'プロジェクトアクションを選択',

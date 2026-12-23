@@ -363,6 +363,7 @@ export interface UIStore {
   savePastedImagesAsFiles: boolean;
   snippetPickerEnabled: boolean;
   keepModelOnAgentSwitch: boolean;
+  openCodeTrustAlwaysConfirm: boolean;
   isExpandedInput: boolean;
   reportUsage: boolean;
   shortcutOverrides: Record<string, ShortcutCombo>;
@@ -652,6 +653,7 @@ export interface UIStore {
   setSavePastedImagesAsFiles: (value: boolean) => void;
   setSnippetPickerEnabled: (value: boolean) => void;
   setKeepModelOnAgentSwitch: (value: boolean) => void;
+  setOpenCodeTrustAlwaysConfirm: (value: boolean) => void;
   viewPagerPage: 'left' | 'center' | 'right';
   setViewPagerPage: (page: 'left' | 'center' | 'right') => void;
   toggleExpandedInput: () => void;

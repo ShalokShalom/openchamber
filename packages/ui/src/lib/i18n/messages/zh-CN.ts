@@ -3244,6 +3244,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': '不信任时，智能体无法在此文件夹中工作，但仍可浏览其文件和 Git 更改。',
   'projects.opencodeTrust.skip': '这次不用',
   'projects.opencodeTrust.trust': '信任并打开',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': '无法保存你的选择，请重试。',
   'projectActions.actions.autoDiscoverTooltip': '自动发现并运行开发服务器',
   'projectActions.actions.chooseActionAria': '选择项目操作',

@@ -3289,6 +3289,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': 'Bez zaufania agenci nie mogą pracować w tym folderze, ale nadal możesz przeglądać jego pliki i zmiany Git.',
   'projects.opencodeTrust.skip': 'Nie tym razem',
   'projects.opencodeTrust.trust': 'Zaufaj i otwórz',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Nie udało się zapisać odpowiedzi. Spróbuj ponownie.',
   'projectActions.actions.autoDiscoverTooltip': 'Automatycznie wykrywa i uruchamia serwer deweloperski',
   'projectActions.actions.chooseActionAria': 'Wybierz akcję projektu',

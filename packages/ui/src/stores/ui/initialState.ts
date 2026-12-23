@@ -247,6 +247,7 @@ export const createInitialUIState = (): Pick<UIStore,
   | 'savePastedImagesAsFiles'
   | 'snippetPickerEnabled'
   | 'keepModelOnAgentSwitch'
+  | 'openCodeTrustAlwaysConfirm'
   | 'draftStartersVisible'
   | 'isExpandedInput'
   | 'reportUsage'
@@ -498,6 +499,7 @@ export const createInitialUIState = (): Pick<UIStore,
   savePastedImagesAsFiles: false,
   snippetPickerEnabled: true,
   keepModelOnAgentSwitch: false,
+  openCodeTrustAlwaysConfirm: false,
   draftStartersVisible: true,
   isExpandedInput: false,
   reportUsage: true,

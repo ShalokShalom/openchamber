@@ -3142,6 +3142,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': 'من دون الثقة، لا يمكن للوكلاء العمل في هذا المجلد، لكن لا يزال بإمكانك تصفح ملفاته وتغييرات Git.',
   'projects.opencodeTrust.skip': 'ليس هذه المرة',
   'projects.opencodeTrust.trust': 'الثقة والفتح',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'تعذّر حفظ إجابتك. حاول مرة أخرى.',
   'projectActions.actions.autoDiscoverTooltip': 'اكتشاف خادم التطوير وتشغيله تلقائيًا',
   'projectActions.actions.chooseActionAria': 'اختيار إجراء المشروع',

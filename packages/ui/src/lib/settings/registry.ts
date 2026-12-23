@@ -460,6 +460,7 @@ export const SETTINGS_REGISTRY = {
   savePastedImagesAsFiles: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('savePastedImagesAsFiles', (v) => useUIStore.getState().setSavePastedImagesAsFiles(v)) }),
   snippetPickerEnabled: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('snippetPickerEnabled', (v) => useUIStore.getState().setSnippetPickerEnabled(v)) }),
   keepModelOnAgentSwitch: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('keepModelOnAgentSwitch', (v) => useUIStore.getState().setKeepModelOnAgentSwitch(v)) }),
+  openCodeTrustAlwaysConfirm: field({ scope: 'profile', parse: parseBoolean, ui: uiStore('openCodeTrustAlwaysConfirm', (v) => useUIStore.getState().setOpenCodeTrustAlwaysConfirm(v)) }),
   followUpBehavior: field({
     scope: 'profile',
     parse: parseFollowUpBehavior,

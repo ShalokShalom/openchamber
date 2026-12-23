@@ -3278,6 +3278,7 @@ export const dict = {
   'projects.opencodeTrust.paused': 'Without trust, agents can\'t work in this folder, but you can still browse its files and Git changes.',
   'projects.opencodeTrust.skip': 'Not this time',
   'projects.opencodeTrust.trust': 'Trust and open',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Couldn\'t save your answer. Try again.',
   'projectActions.actions.autoDiscoverTooltip': 'Run Auto-discover dev server',
   'projectActions.actions.chooseActionAria': 'Choose project action',

@@ -3234,6 +3234,7 @@ export const dict: Record<I18nKey, string> = {
   "projects.opencodeTrust.paused": "Без довіри агенти в цій папці не працюватимуть, але переглядати файли й зміни Git можна.",
   "projects.opencodeTrust.skip": "Не цього разу",
   "projects.opencodeTrust.trust": "Довіряти й відкрити",
+  "projects.opencodeTrust.alwaysConfirm": "Always confirm, YOLO",
   "projects.opencodeTrust.saveFailed": "Не вдалося зберегти відповідь. Спробуйте ще раз.",
   "projectActions.actions.autoDiscoverTooltip": "Автоматично знайти сервер розробки",
   "projectActions.actions.chooseActionAria": "Вибрати дію проєкту",

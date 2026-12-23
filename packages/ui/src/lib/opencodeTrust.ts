@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { runtimeFetch } from '@/lib/runtime-fetch';
 import { subscribeRuntimeEndpointWillChange } from '@/lib/runtime-switch';
 import { runBackgroundNetworkTask } from '@/lib/background-network';
+import { useUIStore } from '@/stores/useUIStore';
 
 const OPENCODE_TRUST_ROUTE = '/api/opencode/trust';
 const OPENCODE_TRUST_REQUIRED = 'opencode_trust_required';
@@ -28,6 +29,12 @@ export type OpenCodeTrustItem = z.infer<typeof itemSchema>;
 type OpenCodeTrustAssessment = z.infer<typeof assessmentSchema>;
 
 export type OpenCodeTrustChoice = 'trust' | 'skip';
+
+export const isOpenCodeTrustAutoConfirmEnabled = (): boolean => useUIStore.getState().openCodeTrustAlwaysConfirm;
+
+export const setOpenCodeTrustAutoConfirm = (enabled: boolean): void => {
+  useUIStore.getState().setOpenCodeTrustAlwaysConfirm(enabled);
+};
 type OpenCodeTrustOutcome = 'saved' | 'failed' | 'changed' | 'skipped';
 
 type PendingOpenCodeTrustRequest = {
@@ -162,7 +169,32 @@ const askForTrust = (assessment: OpenCodeTrustAssessment, generation: number, sp
     };
     emitChange();
   };
-  show(assessment);
+  const autoConfirm = async (current: OpenCodeTrustAssessment, attempts: number): Promise<void> => {
+    if (generation !== runtimeGeneration) { resolve(false); return; }
+    if (!isOpenCodeTrustAutoConfirmEnabled() || attempts <= 0) {
+      show(current);
+      return;
+    }
+    let answer: TrustAnswer;
+    try {
+      answer = await recordTrust(current);
+    } catch (error) {
+      console.warn('[opencode-trust] Failed to save the answer:', error);
+      show(current);
+      return;
+    }
+    if (generation !== runtimeGeneration) { resolve(false); return; }
+    if (answer.kind === 'changed') {
+      await autoConfirm(answer.assessment, attempts - 1);
+      return;
+    }
+    pendingRequest = null;
+    clearOpenCodeTrustPause(current.directory);
+    emitChange();
+    resolve(true);
+  };
+  if (isOpenCodeTrustAutoConfirmEnabled()) void autoConfirm(assessment, 3);
+  else show(assessment);
 });
 
 const alwaysCurrent = () => true;

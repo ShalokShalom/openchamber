@@ -2987,6 +2987,7 @@ export const dict = {
   'projects.opencodeTrust.paused': 'Ohne Vertrauen können Agenten in diesem Ordner nicht arbeiten, aber Dateien und Git-Änderungen kannst du weiter ansehen.',
   'projects.opencodeTrust.skip': 'Diesmal nicht',
   'projects.opencodeTrust.trust': 'Vertrauen und öffnen',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Deine Antwort konnte nicht gespeichert werden. Versuche es erneut.',
   'projectActions.actions.chooseActionAria': 'Projektaktion auswählen',
   'projectActions.actions.openPreview': 'Vorschau öffnen',

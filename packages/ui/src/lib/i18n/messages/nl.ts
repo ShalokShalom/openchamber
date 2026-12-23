@@ -3279,6 +3279,7 @@ export const dict: LocaleDictionary = {
   'projects.opencodeTrust.paused': 'Zonder vertrouwen kunnen agents niet in deze map werken, maar je kunt de bestanden en Git-wijzigingen nog steeds bekijken.',
   'projects.opencodeTrust.skip': 'Deze keer niet',
   'projects.opencodeTrust.trust': 'Vertrouwen en openen',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Je antwoord kon niet worden opgeslagen. Probeer het opnieuw.',
   'projectActions.actions.autoDiscoverTooltip': 'De dev server automatisch detecteren en uitvoeren',
   'projectActions.actions.chooseActionAria': 'Kies projectactie',

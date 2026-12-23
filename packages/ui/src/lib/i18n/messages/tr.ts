@@ -3094,6 +3094,7 @@ export const dict = {
   'projects.opencodeTrust.paused': 'Güvenmeden ajanlar bu klasörde çalışamaz, ancak dosyalarına ve Git değişikliklerine yine de göz atabilirsiniz.',
   'projects.opencodeTrust.skip': 'Bu sefer değil',
   'projects.opencodeTrust.trust': 'Güven ve aç',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'Yanıtınız kaydedilemedi. Yeniden deneyin.',
   'projectActions.actions.autoDiscoverTooltip': 'Geliştirme sunucusunu otomatik keşfeder ve çalıştırır',
   'projectActions.actions.chooseActionAria': 'Proje eylemini seç',

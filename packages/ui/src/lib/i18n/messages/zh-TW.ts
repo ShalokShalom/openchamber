@@ -3255,6 +3255,7 @@ export const dict: Record<I18nKey, string> = {
   'projects.opencodeTrust.paused': '不信任時，代理無法在此資料夾中工作，但仍可瀏覽其檔案與 Git 變更。',
   'projects.opencodeTrust.skip': '這次不要',
   'projects.opencodeTrust.trust': '信任並開啟',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': '無法儲存你的選擇，請再試一次。',
   'projectActions.actions.autoDiscoverTooltip': '自動探索並執行開發伺服器',
   'projectActions.actions.chooseActionAria': '選擇專案操作',

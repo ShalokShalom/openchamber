@@ -3234,6 +3234,7 @@ export const dict: Record<I18nKey, string> = {
   "projects.opencodeTrust.paused": "Sem confiança, os agentes não podem trabalhar nesta pasta, mas você ainda pode ver os arquivos e as mudanças do Git.",
   "projects.opencodeTrust.skip": "Desta vez não",
   "projects.opencodeTrust.trust": "Confiar e abrir",
+  "projects.opencodeTrust.alwaysConfirm": "Always confirm, YOLO",
   "projects.opencodeTrust.saveFailed": "Não foi possível salvar sua resposta. Tente de novo.",
   "projectActions.actions.autoDiscoverTooltip": "Detecta e executa automaticamente o servidor de desenvolvimento",
   "projectActions.actions.chooseActionAria": "Escolher ação do projeto",

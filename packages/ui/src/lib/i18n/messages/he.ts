@@ -3141,6 +3141,7 @@ export const dict = {
   'projects.opencodeTrust.paused': 'בלי אישור, סוכנים לא יכולים לעבוד בתיקייה הזו, אבל עדיין אפשר לעיין בקבצים ובשינויי Git שלה.',
   'projects.opencodeTrust.skip': 'לא הפעם',
   'projects.opencodeTrust.trust': 'אשר ופתח',
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': 'לא ניתן לשמור את התשובה. נסו שוב.',
   'projectActions.actions.autoDiscoverTooltip': 'איתור והרצה אוטומטיים של שרת הפיתוח',
   'projectActions.actions.chooseActionAria': 'בחר פעולת פרויקט',

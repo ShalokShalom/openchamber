@@ -736,6 +736,13 @@ const SETTINGS_SEARCH_ITEMS: readonly SettingsSearchItem[] = [
     keywords: ['opencode', 'cli', 'updates'],
     isAvailable: (ctx) => !ctx.isVSCode,
   },
+    {
+      id: 'sessions.opencode-trust-always-confirm',
+      page: 'general',
+      titleKey: 'projects.opencodeTrust.alwaysConfirm',
+      keywords: ['opencode', 'trust', 'confirm', 'always', 'yolo'],
+      isAvailable: (ctx) => !ctx.isVSCode,
+    },
   ...OPENCHAMBER_TOOLS_SEARCH_ITEMS,
   ...GENERAL_ENVIRONMENT_SEARCH_ITEMS,
   {

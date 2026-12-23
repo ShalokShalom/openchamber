@@ -95,6 +95,8 @@ export const createPreferenceActions: UIStoreSlice<
   | 'setSavePastedImagesAsFiles'
   | 'setSnippetPickerEnabled'
   | 'setKeepModelOnAgentSwitch'
+  | 'setOpenCodeTrustAlwaysConfirm'
+  | 'setOpenCodeTrustAlwaysConfirm'
   | 'setReportUsage'
   | 'setShortcutOverride'
   | 'clearShortcutOverride'
@@ -475,6 +477,10 @@ export const createPreferenceActions: UIStoreSlice<
 
   setKeepModelOnAgentSwitch: (value) => {
     set({ keepModelOnAgentSwitch: value });
+  },
+
+  setOpenCodeTrustAlwaysConfirm: (value) => {
+    set({ openCodeTrustAlwaysConfirm: value });
   },
 
   setReportUsage: (value) => {

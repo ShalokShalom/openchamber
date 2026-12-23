@@ -2989,6 +2989,7 @@ export const dict = {
   'projects.opencodeTrust.paused': "Senza autorizzazione gli agenti non possono lavorare in questa cartella, ma puoi comunque sfogliarne i file e le modifiche Git.",
   'projects.opencodeTrust.skip': "Non ora",
   'projects.opencodeTrust.trust': "Autorizza e apri",
+  'projects.opencodeTrust.alwaysConfirm': 'Always confirm, YOLO',
   'projects.opencodeTrust.saveFailed': "Impossibile salvare la risposta. Riprova.",
   'projectActions.actions.chooseActionAria': "Scegli l'azione del progetto",
   'projectActions.actions.openPreview': "Apri anteprima",

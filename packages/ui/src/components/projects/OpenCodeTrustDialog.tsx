@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from '@/components/ui';
 import {
   Dialog,
@@ -14,6 +15,8 @@ import { useI18n } from '@/lib/i18n';
 import { ScrollableOverlay } from '@/components/ui/ScrollableOverlay';
 import {
   getOpenCodeTrustSnapshot,
+  isOpenCodeTrustAutoConfirmEnabled,
+  setOpenCodeTrustAutoConfirm,
   settleOpenCodeTrust,
   subscribeOpenCodeTrust,
   type OpenCodeTrustChoice,
@@ -40,17 +43,25 @@ export const OpenCodeTrustDialog = () => {
   const { t } = useI18n();
   const request = React.useSyncExternalStore(subscribeOpenCodeTrust, getOpenCodeTrustSnapshot, getOpenCodeTrustSnapshot);
   const [saving, setSaving] = React.useState(false);
+  const [alwaysConfirm, setAlwaysConfirm] = React.useState(() => isOpenCodeTrustAutoConfirmEnabled());
+
+  React.useEffect(() => {
+    if (request) setAlwaysConfirm(isOpenCodeTrustAutoConfirmEnabled());
+  }, [request]);
 
   const settle = React.useCallback(async (choice: OpenCodeTrustChoice) => {
     setSaving(true);
     try {
-      if (await settleOpenCodeTrust(choice) === 'failed') {
+      const outcome = await settleOpenCodeTrust(choice);
+      if (outcome === 'failed') {
         toast.error(t('projects.opencodeTrust.saveFailed'));
+      } else if (choice === 'trust' && outcome === 'saved') {
+        setOpenCodeTrustAutoConfirm(alwaysConfirm);
       }
     } finally {
       setSaving(false);
     }
-  }, [t]);
+  }, [alwaysConfirm, t]);
 
   const plugins = request?.items.filter(isPlugin) ?? [];
   const commands = request?.items.filter(isCommand) ?? [];
@@ -145,6 +156,15 @@ export const OpenCodeTrustDialog = () => {
           ) : null}
           <p className="typography-meta text-muted-foreground">{t('projects.opencodeTrust.paused')}</p>
         </ScrollableOverlay>
+        <label className="flex cursor-pointer items-center gap-2 typography-ui-label text-foreground">
+          <Checkbox
+            checked={alwaysConfirm}
+            onChange={setAlwaysConfirm}
+            disabled={saving}
+            ariaLabel={t('projects.opencodeTrust.alwaysConfirm')}
+          />
+          <span>{t('projects.opencodeTrust.alwaysConfirm')}</span>
+        </label>
         <DialogFooter>
           <Button variant="ghost" autoFocus disabled={saving} onClick={() => void settle('skip')}>
             {t('projects.opencodeTrust.skip')}

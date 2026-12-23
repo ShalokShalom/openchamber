@@ -480,6 +480,7 @@ const uiStorePersistOptions = {
     savePastedImagesAsFiles: state.savePastedImagesAsFiles,
     snippetPickerEnabled: state.snippetPickerEnabled,
     keepModelOnAgentSwitch: state.keepModelOnAgentSwitch,
+    openCodeTrustAlwaysConfirm: state.openCodeTrustAlwaysConfirm,
     draftStartersVisible: state.draftStartersVisible,
     shortcutOverrides: state.shortcutOverrides,
     fileEditorKeymap: state.fileEditorKeymap,

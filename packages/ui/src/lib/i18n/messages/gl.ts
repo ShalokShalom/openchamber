@@ -3234,6 +3234,7 @@ export const dict: LocaleDictionary = {
   "projects.opencodeTrust.paused": "Sen confianza, os axentes non poden traballar neste cartafol, pero podes seguir vendo os seus ficheiros e os cambios de Git.",
   "projects.opencodeTrust.skip": "Esta vez non",
   "projects.opencodeTrust.trust": "Confiar e abrir",
+  "projects.opencodeTrust.alwaysConfirm": "Always confirm, YOLO",
   "projects.opencodeTrust.saveFailed": "Non se puido gardar a túa resposta. Téntao de novo.",
   "projectActions.actions.autoDiscoverTooltip": "Detecta e executa automaticamente o servidor de desenvolvemento",
   "projectActions.actions.chooseActionAria": "Escoller unha acción do proxecto",
